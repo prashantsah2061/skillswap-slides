@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SkillSwap — Capstone Presentation</title>
+<meta name="description" content="SkillSwap: a peer-to-peer skill exchange. Software Engineering capstone presentation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='44' fill='%23ff6fb5' stroke='%231d1730' stroke-width='8'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='%23fff' stroke='%231d1730' stroke-width='3'%3E%E2%87%84%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="progress"><i></i></div>
+
+<main id="stage" aria-live="polite">
+  <div class="doodles" aria-hidden="true"></div>
+
+  <!-- ===================== 1 · TITLE ===================== -->
+  <section class="slide" data-bg="#fff1c9" data-title="Title"
+    data-notes="Hi everyone, we are Team SkillSwap and this is our software engineering capstone. The one-line pitch: trade what you know for what you want to learn. We will introduce the team, show the idea, jump straight into a live demo, then cover how it is built, how we worked, and what we learned.">
+    <div class="wordart" data-wordart="SkillSwap"></div>
+
+    <div class="abs pop" style="left:0;right:0;top:262px;text-align:center">
+      <span class="sticker tilt-l" style="font-size:40px;background:var(--yellow)">Trade what you KNOW for what you WANT to learn!</span>
+    </div>
+
+    <div class="abs pop from-l who" style="left:70px;top:352px;--w:250px" data-char="pip" data-color="var(--pink)" data-mood="happy" data-wave="1"></div>
+    <div class="abs pop from-r who" style="left:960px;top:352px;--w:250px" data-char="bo" data-color="var(--blue)" data-mood="happy" data-wave="1"></div>
+
+    <div class="bubble lt pop" style="left:332px;top:392px;width:196px;font-size:26px">I teach guitar! 🎸</div>
+    <div class="bubble rt pop" style="left:752px;top:392px;width:196px;font-size:26px">I teach Python! 🐍</div>
+
+    <div class="swap-emblem pop spin" style="left:545px;top:440px;width:190px;height:190px">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <path d="M30 100 A70 70 0 0 1 150 52" fill="none" stroke="#1d1730" stroke-width="16" stroke-linecap="round"/>
+        <path d="M30 100 A70 70 0 0 1 150 52" fill="none" stroke="#ff6fb5" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="160,26 172,74 124,66" fill="#ff6fb5" stroke="#1d1730" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M170 100 A70 70 0 0 1 50 148" fill="none" stroke="#1d1730" stroke-width="16" stroke-linecap="round"/>
+        <path d="M170 100 A70 70 0 0 1 50 148" fill="none" stroke="#43b6ff" stroke-width="7" stroke-linecap="round"/>
+        <polygon points="40,174 28,126 76,134" fill="#43b6ff" stroke="#1d1730" stroke-width="6" stroke-linejoin="round"/>
+      </svg>
+      <div class="core" style="inset:48px;font-size:34px">SWAP</div>
+    </div>
+
+    <div class="title-foot pop rise"><span class="sticker">Software Engineering Capstone · Fall 2026 · <b>Team SkillSwap</b></span></div>
+  </section>
+  <section class="slide" data-bg="#dff7f0" data-title="Meet the team"
+    data-notes="Introduce the team and roles: Prashant is a full-stack contributor on frontend and backend. Safal is security manager and backend contributor. Krenjila is our UI/UX designer. Niranjan handles database and security management. Saugat is project manager and AI backend contributor. Point at the QR code: scanning it opens the project&#x27;s GitHub repo so anyone can follow along or look at the code later. The QR code is repeated on the demo slide and on the last slide.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Meet the <em>Team</em></h2></header>
+    <div class="card mem pop" style="left:60px;top:160px"><div class="who" data-char="pip" data-color="var(--pink)" data-mood="happy"></div><div><h3>Prashant Sah</h3><p>Frontend and backend full-stack contributor</p></div></div>
+    <div class="card mem pop" style="left:460px;top:160px"><div class="who" data-char="bo" data-color="var(--blue)" data-mood="happy"></div><div><h3>Safal Pokharel</h3><p>Security manager and backend contributor</p></div></div>
+    <div class="card mem pop" style="left:60px;top:310px"><div class="who" data-char="pip" data-color="var(--green)" data-mood="happy"></div><div><h3>Krenjila Sharma</h3><p>UI/UX designer</p></div></div>
+    <div class="card mem pop" style="left:460px;top:310px"><div class="who" data-char="bo" data-color="var(--purple)" data-mood="happy"></div><div><h3>Niranjan Paudel</h3><p>Database and security management</p></div></div>
+    <div class="card mem pop" style="left:60px;top:460px"><div class="who" data-char="pip" data-color="var(--orange)" data-mood="happy"></div><div><h3>Saugat Timalsina</h3><p>Project manager and AI backend contributor</p></div></div>
+    <div class="card mem pop" style="left:460px;top:460px;background:var(--yellow)"><span class="mem-emoji">🎓</span><div><h3>SkillSwap</h3><p>Software Engineering Capstone · Fall 2026</p></div></div>
+    <div class="card qr-card pop from-r" style="left:880px;top:150px;width:340px"><h3>Scan me!</h3><div class="qr-wrap"><svg class="qr" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code linking to the SkillSwap GitHub repository" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#1d1730" d="M2 2.5h7m3 0h2m1 0h2m2 0h2m3 0h1m3 0h7m-33 1h1m5 0h1m1 0h2m1 0h1m4 0h1m1 0h1m3 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h6m1 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m5 0h1m2 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m2 0h2m2 0h1m4 0h1m-25 1h1m5 0h1m1 0h2m1 0h3m3 0h1m2 0h1m4 0h2m2 0h3m-32 1h2m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m4 0h4m-29 1h6m2 0h1m1 0h5m6 0h3m1 0h1m1 0h1m-31 1h1m1 0h3m3 0h2m2 0h2m1 0h1m1 0h2m3 0h1m1 0h1m2 0h4m1 0h1m-33 1h1m3 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m6 0h2m4 0h1m-33 1h4m3 0h1m1 0h1m1 0h1m6 0h6m2 0h2m2 0h3m-32 1h2m2 0h3m3 0h1m2 0h5m1 0h1m1 0h1m2 0h2m2 0h3m-32 1h1m3 0h2m3 0h1m2 0h1m3 0h1m5 0h1m1 0h2m4 0h1m1 0h1m-29 1h3m2 0h2m1 0h1m2 0h3m2 0h1m1 0h1m1 0h2m1 0h2m3 0h1m-32 1h3m3 0h1m2 0h1m2 0h1m1 0h2m1 0h3m2 0h1m2 0h1m2 0h4m-32 1h1m1 0h5m6 0h6m1 0h1m1 0h2m2 0h1m1 0h4m-33 1h1m2 0h2m2 0h1m2 0h4m2 0h1m2 0h2m7 0h3m-30 1h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m1 0h3m-30 1h2m6 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h3m-30 1h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m4 0h1m6 0h1m2 0h2m1 0h1m-32 1h1m6 0h1m5 0h4m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m-31 1h2m1 0h1m2 0h2m1 0h1m2 0h1m6 0h2m2 0h6m3 0h1m-25 1h2m3 0h1m1 0h5m3 0h2m3 0h1m1 0h3m-33 1h7m3 0h1m4 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m3 0h1m1 0h4m1 0h2m4 0h2m3 0h3m-31 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h8m1 0h2m1 0h3m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h2m2 0h2m-33 1h1m5 0h1m4 0h1m1 0h1m5 0h1m2 0h2m3 0h4m-31 1h7m1 0h1m1 0h2m1 0h3m1 0h1m4 0h6m3 0h1"/></svg></div><p>The SkillSwap code<br>on GitHub</p></div>
+  </section>
+
+<section class="slide" data-bg="#d9f3ff" data-title="The problem"
+    data-notes="Start with the pain point. Learning a new skill usually costs money, free videos are one-way, and meanwhile everybody has skills they could share but nobody asks. That sets up the question on the banner: what if everyone were both a student and a teacher?">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">The <em>Problem</em></h2></header>
+
+    <div class="card prob-card pop tilt-l" style="left:60px"><div class="emoji-bubble" style="--yb:var(--green)">💸</div><h3>Lessons cost money</h3><p>Tutors and courses add up fast, and that keeps a lot of curious people out.</p></div>
+    <div class="card prob-card pop tilt-r" style="left:460px;top:190px"><div class="emoji-bubble" style="--yb:var(--pink)">📺</div><h3>Videos don't talk back</h3><p>Free tutorials are one-way. No feedback and no practice partner.</p></div>
+    <div class="card prob-card pop tilt-l2" style="left:860px"><div class="emoji-bubble" style="--yb:var(--purple)">🕸️</div><h3>Skills gather dust</h3><p>Everyone is good at something, but nobody is asking.</p></div>
+
+    <div class="banner pop rise">What if everyone could be <b>&nbsp;BOTH&nbsp;</b> student and teacher?</div>
+    <div class="abs pop from-r who" style="left:1080px;top:408px;--w:150px" data-char="bo" data-color="var(--blue)" data-mood="think"></div>
+  </section>
+<section class="slide" data-bg="#ffe0ef" data-title="The big idea"
+    data-notes="The core idea is reciprocity. Pip teaches Bo guitar, Bo teaches Pip Python. No cash changes hands. Skills are organised into six categories: technical, creative, languages, career, wellness, and living.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">The Big <em>Idea</em></h2></header>
+
+    <svg class="flow-svg pop" viewBox="0 0 1280 720" aria-hidden="true">
+      <path d="M 400 360 C 500 190, 780 190, 880 360"/>
+      <path d="M 880 450 C 780 560, 500 560, 400 450"/>
+    </svg>
+    <div class="traveller t1">🎸</div>
+    <div class="traveller t2">🐍</div>
+
+    <div class="abs pop from-l who" style="left:100px;top:240px;--w:260px" data-char="pip" data-color="var(--pink)" data-mood="happy"></div>
+    <div class="abs pop from-r who" style="left:920px;top:240px;--w:260px" data-char="bo" data-color="var(--blue)" data-mood="happy"></div>
+
+    <div class="abs pop" style="left:0;width:1280px;top:322px;text-align:center;font-family:var(--display);font-size:58px;line-height:1.05;letter-spacing:1px;pointer-events:none">
+      <span style="display:inline-block;rotate:-3deg">No cash.</span><br><span class="hl" style="display:inline-block;rotate:2deg">Just skills.</span>
+    </div>
+    <div class="sticker pop" style="position:absolute;left:470px;top:130px;font-size:26px;background:#fff;rotate:-2deg">Pip teaches guitar → Bo</div>
+    <div class="sticker pop" style="position:absolute;left:470px;top:588px;font-size:26px;background:#fff;rotate:2deg">Bo teaches Python → Pip</div>
+
+    <div class="abs" style="left:60px;right:60px;top:652px;display:flex;gap:14px;justify-content:center;align-items:center">
+      <span class="chip pop" style="--bg:var(--blue)">💻 Technical</span>
+      <span class="chip pop" style="--bg:var(--pink)">🎨 Creative</span>
+      <span class="chip pop" style="--bg:var(--green)">🗣️ Languages</span>
+      <span class="chip pop" style="--bg:var(--yellow)">💼 Career</span>
+      <span class="chip pop" style="--bg:var(--purple);color:#fff">🧘 Wellness</span>
+      <span class="chip pop" style="--bg:var(--orange)">🏡 Living</span>
+    </div>
+  </section>
+<section class="slide" data-hook="todos" data-bg="#ffd9ec" data-title="Live demo"
+    data-notes="Demo time, early on purpose. This should take about half of the whole presentation. Before presenting: test the live demo on the day, practise the timing so it is not rushed, and have a backup video of the same flow ready in case anything goes wrong. The checklist ticks itself so you can follow the order: create an account, publish skills, discover and swipe, match and message, propose a session, check credits. The next few slides explain the main features you just saw.">
+    <div class="burst demo-burst pop spin" style="left:60px;top:120px;width:400px;height:400px;font-size:84px;padding-bottom:14px"><div>LIVE<br>DEMO!<small>(fingers crossed 🤞)</small></div></div>
+    <div id="todos">
+      <div class="todo pop from-r" style="top:130px"><span class="box-c"></span><span>Create an account 🔐</span></div>
+      <div class="todo pop from-r" style="top:210px"><span class="box-c"></span><span>Publish my skills 🎯</span></div>
+      <div class="todo pop from-r" style="top:290px"><span class="box-c"></span><span>Discover &amp; swipe 🔍</span></div>
+      <div class="todo pop from-r" style="top:370px"><span class="box-c"></span><span>Match &amp; message 💬</span></div>
+      <div class="todo pop from-r" style="top:450px"><span class="box-c"></span><span>Propose a session 📅</span></div>
+      <div class="todo pop from-r" style="top:530px"><span class="box-c"></span><span>Check my credits ⏱️</span></div>
+    </div>
+    <div class="card qr-mini pop rise"><div class="qr-wrap"><svg class="qr" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code linking to the SkillSwap GitHub repository" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#1d1730" d="M2 2.5h7m3 0h2m1 0h2m2 0h2m3 0h1m3 0h7m-33 1h1m5 0h1m1 0h2m1 0h1m4 0h1m1 0h1m3 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h6m1 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m5 0h1m2 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m2 0h2m2 0h1m4 0h1m-25 1h1m5 0h1m1 0h2m1 0h3m3 0h1m2 0h1m4 0h2m2 0h3m-32 1h2m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m4 0h4m-29 1h6m2 0h1m1 0h5m6 0h3m1 0h1m1 0h1m-31 1h1m1 0h3m3 0h2m2 0h2m1 0h1m1 0h2m3 0h1m1 0h1m2 0h4m1 0h1m-33 1h1m3 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m6 0h2m4 0h1m-33 1h4m3 0h1m1 0h1m1 0h1m6 0h6m2 0h2m2 0h3m-32 1h2m2 0h3m3 0h1m2 0h5m1 0h1m1 0h1m2 0h2m2 0h3m-32 1h1m3 0h2m3 0h1m2 0h1m3 0h1m5 0h1m1 0h2m4 0h1m1 0h1m-29 1h3m2 0h2m1 0h1m2 0h3m2 0h1m1 0h1m1 0h2m1 0h2m3 0h1m-32 1h3m3 0h1m2 0h1m2 0h1m1 0h2m1 0h3m2 0h1m2 0h1m2 0h4m-32 1h1m1 0h5m6 0h6m1 0h1m1 0h2m2 0h1m1 0h4m-33 1h1m2 0h2m2 0h1m2 0h4m2 0h1m2 0h2m7 0h3m-30 1h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m1 0h3m-30 1h2m6 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h3m-30 1h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m4 0h1m6 0h1m2 0h2m1 0h1m-32 1h1m6 0h1m5 0h4m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m-31 1h2m1 0h1m2 0h2m1 0h1m2 0h1m6 0h2m2 0h6m3 0h1m-25 1h2m3 0h1m1 0h5m3 0h2m3 0h1m1 0h3m-33 1h7m3 0h1m4 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m3 0h1m1 0h4m1 0h2m4 0h2m3 0h3m-31 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h8m1 0h2m1 0h3m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h2m2 0h2m-33 1h1m5 0h1m4 0h1m1 0h1m5 0h1m2 0h2m3 0h4m-31 1h7m1 0h1m1 0h2m1 0h3m1 0h1m4 0h6m3 0h1"/></svg></div><p>Scan to follow along on GitHub</p></div>
+  </section>
+<section class="slide" data-bg="#e3ffe6" data-title="How it works"
+    data-notes="Walk the road left to right: sign up, publish what you teach and want to learn, discover reciprocal partners, match and chat, schedule a session with video, and finally earn time credits for teaching. This is the whole user journey.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">How It <em>Works</em></h2></header>
+    <svg class="journey" viewBox="0 0 1280 720" aria-hidden="true">
+      <path id="road" class="road"/><path id="road2" class="road2"/><path id="road3" class="dashes"/>
+    </svg>
+    <div id="journey-nodes"></div>
+    <div id="rider" class="rider who" data-char="pip" data-color="var(--pink)" data-mood="happy" style="--w:96px"></div>
+  </section>
+<section class="slide" data-hook="deck" data-bg="#ffe9d6" data-title="Discover &amp; match"
+    data-notes="Try the swipe cards live. Maya and Jordan will like you back, Alex won't, so you can show both outcomes. Point out that discovery is reciprocal, and that the swipe is a single transaction-safe database call: the first decision is final and a mutual like creates exactly one match.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Discover <em>&amp;</em> Match</h2></header>
+
+    <div class="deck pop from-l" id="deck"></div>
+    <div class="toast" id="toast"><span class="sticker" id="toast-t" style="font-size:26px;background:#fff">…</span></div>
+    <div class="swipe-btns pop rise">
+      <button class="sbtn pass" id="btn-pass">✖ Pass</button>
+      <button class="sbtn like" id="btn-like">♥ Interested</button>
+    </div>
+    <div class="hint pop">👆 Try it! These are demo profiles.</div>
+    <div class="match-pop" id="match"><div class="burst"><span>IT'S A<br>MATCH!</span></div></div>
+
+    <div class="feat pop from-r" style="top:158px"><div class="emoji-bubble" style="--yb:var(--green)">🔄</div><div class="card tilt-r"><h3>Reciprocal discovery</h3><p>Shows people who teach what <b>I</b> want and want what <b>I</b> teach.</p></div></div>
+    <div class="feat pop from-r" style="top:325px"><div class="emoji-bubble" style="--yb:var(--pink)">⚛️</div><div class="card tilt-l2"><h3>One atomic swipe</h3><p>A single <code>record_swipe</code> call. First decision is final; a mutual like makes exactly <b>one</b> match.</p></div></div>
+    <div class="feat pop from-r" style="top:505px"><div class="emoji-bubble" style="--yb:var(--purple)">🚫</div><div class="card tilt-r"><h3>Respects blocks</h3><p>Blocked and hidden members never show up in discovery.</p></div></div>
+  </section>
+<section class="slide" data-hook="sim" data-bg="#fff3b8" data-title="Time credits"
+    data-notes="Time credits keep exchanges fair when two people don't have a perfect skill match. One credit is 60 minutes of teaching. Every verified account gets a starter credit, and more come from teaching. Credits can't be bought, sold, or withdrawn. The animation shows the lifecycle: propose, accept and hold, learn, both confirm, settle. If both say it didn't happen the hold is released; conflicting answers leave it held.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Time <em>Credits</em></h2></header>
+
+    <div class="coin-big pop spin"><div><b>1</b><span>credit<br>= 60 min</span></div></div>
+    <div class="facts">
+      <div class="fact pop from-l"><span class="emoji-bubble" style="--yb:var(--green)">🎁</span>Every verified account gets a Starter credit</div>
+      <div class="fact pop from-l"><span class="emoji-bubble" style="--yb:var(--pink)">🎓</span>Earn more by teaching</div>
+      <div class="fact pop from-l"><span class="emoji-bubble" style="--yb:var(--orange)">🚫</span>Can't be bought, sold or withdrawn</div>
+    </div>
+
+    <div class="sim pop from-r" id="sim" data-st="0">
+      <div class="wallet w1"><div class="pic who" data-char="bo" data-color="var(--blue)" data-mood="happy" style="--w:100px"></div><span class="bal">Bo <small>learner</small></span><span class="bal" id="bal-bo">1.0</span></div>
+      <div class="vault">🔒</div>
+      <div class="wallet w2"><div class="pic who" data-char="pip" data-color="var(--pink)" data-mood="happy" style="--w:100px"></div><span class="bal">Pip <small>teacher</small></span><span class="bal" id="bal-pip">1.0</span></div>
+      <div class="coin">1</div>
+      <div class="cap" id="cap"><b>📝</b> Bo proposes a 1-hour credit lesson</div>
+    </div>
+    <div class="steps pop rise" id="steps"><div>1 · Propose</div><div>2 · Accept &amp; hold</div><div>3 · Learn</div><div>4 · Both confirm</div><div>5 · Settle</div></div>
+    <div class="edge pop">Both say "didn't happen" → hold released. Conflicting answers → stays held for review.</div>
+  </section>
+<section class="slide" data-bg="#e6e0ff" data-title="Safe &amp; trusted"
+    data-notes="Meeting strangers online needs guardrails. Messaging only opens after a mutual match. Members can block and report. Database-backed quotas limit abuse. Authentication is Supabase: email, Google, password recovery, optional MFA. And Row Level Security means the database itself is the final authority on who can see what. Profiles are private until the user explicitly publishes.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Safe <em>&amp;</em> Trusted</h2></header>
+
+    <div class="shield pop spin">
+      <svg viewBox="0 0 200 240" aria-hidden="true">
+        <path d="M100 8 L184 38 C184 128 156 192 100 228 C44 192 16 128 16 38 Z" fill="#46d98b" stroke="#1d1730" stroke-width="9" stroke-linejoin="round"/>
+        <path d="M100 30 L162 52 C160 122 140 170 100 198 Z" fill="#fff" opacity=".28"/>
+        <path d="M62 114 L92 146 L144 80" fill="none" stroke="#1d1730" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M62 114 L92 146 L144 80" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="card badge pop from-l tilt-l" style="left:50px;top:160px"><span class="emoji-bubble" style="--yb:var(--pink)">💬</span><div><h3>Match-only messaging</h3><p>Only members who both said yes can chat.</p></div></div>
+    <div class="card badge pop from-l tilt-r2" style="left:50px;top:325px"><span class="emoji-bubble" style="--yb:var(--orange)">🚫</span><div><h3>Block &amp; report</h3><p>Blocking hides profiles and cancels upcoming credit sessions.</p></div></div>
+    <div class="card badge pop from-l tilt-l" style="left:50px;top:490px"><span class="emoji-bubble" style="--yb:var(--yellow)">⏳</span><div><h3>Rate limits</h3><p>Database-backed quotas slow down spam.</p></div></div>
+
+    <div class="card badge pop from-r tilt-r" style="left:850px;top:160px"><span class="emoji-bubble" style="--yb:var(--blue)">🔑</span><div><h3>Supabase Auth</h3><p>Email, Google, password recovery and optional MFA.</p></div></div>
+    <div class="card badge pop from-r tilt-l2" style="left:850px;top:325px"><span class="emoji-bubble" style="--yb:var(--green)">🛡️</span><div><h3>Row Level Security</h3><p>The database decides who can see what.</p></div></div>
+    <div class="card badge pop from-r tilt-r" style="left:850px;top:490px"><span class="emoji-bubble" style="--yb:var(--purple)">🙈</span><div><h3>Private by default</h3><p>Profiles stay private until you publish.</p></div></div>
+  </section>
+  <section class="slide" data-bg="#fff0f7" data-title="UI design choices"
+    data-notes="Krenjila, our UI/UX designer, leads this slide. The design evolved in two big steps: a minimal beige and pastel restyle on November 2, then a simpler redesign with an animated companion character on December 1. Walk through the principles: calm and minimal, explore by skill area, safety you can see, a match-first flow, reusable components, and responsive layouts. Good moment to show one or two before and after screenshots from the app.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">UI Design <em>Choices</em></h2></header>
+    <div class="card evo pop from-l" style="left:60px;top:150px;background:#fff3d6"><span class="sticker" style="background:var(--yellow);font-size:20px">Nov 2</span><h3>🥛 Minimal beige &amp; pastel</h3><p>First restyle: a calm palette across the app and login.</p></div>
+    <div class="evo-arrow pop">➜</div>
+    <div class="card evo pop from-r" style="left:660px;top:150px;background:#e4f7ff"><span class="sticker" style="background:var(--pink);font-size:20px">Dec 1</span><h3>🌟 Simpler + companion</h3><p>A friendly animated character guides sign-in and explore.</p></div>
+    <div class="card mini pop" style="left:60px;top:300px"><span class="emoji-bubble" style="--yb:var(--pink)">🎨</span><div><h3>Calm &amp; minimal</h3><p>Pastel palette and clean cards keep focus on people and skills.</p></div></div>
+    <div class="card mini pop" style="left:460px;top:300px"><span class="emoji-bubble" style="--yb:var(--blue)">🧭</span><div><h3>Explore by area</h3><p>Six skill areas, each with its own illustrated entry point.</p></div></div>
+    <div class="card mini pop" style="left:860px;top:300px"><span class="emoji-bubble" style="--yb:var(--green)">🔐</span><div><h3>Safety you can see</h3><p>Private by default, publish when ready, block and report in reach.</p></div></div>
+    <div class="card mini pop" style="left:60px;top:470px"><span class="emoji-bubble" style="--yb:var(--yellow)">💬</span><div><h3>Match-first flow</h3><p>Swipe, match, chat, schedule: each step unlocks the next.</p></div></div>
+    <div class="card mini pop" style="left:460px;top:470px"><span class="emoji-bubble" style="--yb:var(--purple)">🧩</span><div><h3>Reusable pieces</h3><p>Shared nav, skill cards and UI kit keep every screen consistent.</p></div></div>
+    <div class="card mini pop" style="left:860px;top:470px"><span class="emoji-bubble" style="--yb:var(--orange)">📱</span><div><h3>Works on any width</h3><p>Layouts are checked at mobile and desktop sizes.</p></div></div>
+  </section>
+
+<section class="slide" data-bg="#dcf5ff" data-title="Architecture"
+    data-notes="The repo is an npm-workspaces monorepo with two separate Next.js apps. The browser only talks to the frontend. The frontend handles Supabase Auth and private profiles directly, and proxies everything else to the backend API through same-origin routes, forwarding session cookies. The backend validates requests with Zod and talks to Supabase using request-scoped authenticated clients so RLS stays authoritative. Video uses LiveKit: the backend mints short-lived tokens only after confirming the user belongs to a confirmed session. Both apps deploy to Render.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">How It's <em>Built</em></h2></header>
+
+    <svg class="arch" viewBox="0 0 1280 720" aria-hidden="true">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#1d1730"/></marker></defs>
+      <g class="pop">
+        <path id="w1" class="wire" d="M230 385 L320 385" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path id="w2" class="wire" d="M560 385 L650 385" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path id="w3" class="wire" d="M890 330 L980 270" marker-start="url(#ah)" marker-end="url(#ah)"/>
+        <path id="w4" class="wire" d="M440 250 L440 190 L980 190" marker-end="url(#ah)"/>
+        <path id="w5" class="wire" d="M890 440 L980 480" marker-end="url(#ah)"/>
+        <path id="w6" class="wire dash" d="M140 470 L140 612 L1105 612 L1105 560" marker-end="url(#ah)"/>
+        <circle r="9" fill="#ff6fb5" stroke="#1d1730" stroke-width="3"><animateMotion dur="1.6s" repeatCount="indefinite" path="M230 385 L320 385"/></circle>
+        <circle r="9" fill="#ffd23f" stroke="#1d1730" stroke-width="3"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite" path="M560 385 L650 385"/></circle>
+        <circle r="9" fill="#46d98b" stroke="#1d1730" stroke-width="3"><animateMotion dur="1.6s" begin=".4s" repeatCount="indefinite" path="M890 330 L980 270"/></circle>
+        <circle r="9" fill="#9a6bff" stroke="#1d1730" stroke-width="3"><animateMotion dur="3s" repeatCount="indefinite" path="M440 250 L440 190 L980 190"/></circle>
+        <circle r="9" fill="#ff8a3d" stroke="#1d1730" stroke-width="3"><animateMotion dur="1.6s" begin=".2s" repeatCount="indefinite" path="M890 440 L980 480"/></circle>
+        <circle r="9" fill="#43b6ff" stroke="#1d1730" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite" path="M140 470 L140 612 L1105 612 L1105 560"/></circle>
+      </g>
+    </svg>
+
+    <div class="box pop from-l" style="left:50px;top:300px;width:180px;height:170px;--bc:var(--yellow)"><div class="big">🌐</div><h3>Browser</h3><small>React 19 UI</small></div>
+    <div class="box pop rise" style="left:320px;top:250px;width:240px;height:270px;--bc:var(--blue)"><div class="big">🖥️</div><h3>Frontend</h3><small>Next.js 16 · port 3000<br>pages · server actions<br>same-origin API proxies</small></div>
+    <div class="box pop rise" style="left:650px;top:250px;width:240px;height:270px;--bc:var(--green)"><div class="big">⚙️</div><h3>Backend API</h3><small>Next.js · port 3002<br>Zod validation<br>services &amp; route handlers</small></div>
+    <div class="box pop from-r" style="left:980px;top:150px;width:250px;height:210px;--bc:#d6c8ff"><div class="big">🗄️</div><h3>Supabase</h3><small>Auth · Postgres + RLS<br>Realtime messages</small></div>
+    <div class="box pop from-r" style="left:980px;top:410px;width:250px;height:150px;--bc:var(--orange)"><div class="big" style="font-size:40px">🎥</div><h3>LiveKit</h3><small>video calls</small></div>
+
+    <span class="wlabel pop" style="left:233px;top:338px">HTTPS</span>
+    <span class="wlabel pop" style="left:561px;top:408px">cookies</span>
+    <span class="wlabel pop" style="left:600px;top:150px">Auth &amp; private profiles (direct)</span>
+    <span class="wlabel pop" style="left:896px;top:292px">SQL+RLS</span>
+    <span class="wlabel pop" style="left:884px;top:500px">tokens</span>
+    <span class="wlabel pop" style="left:490px;top:586px">live video &amp; audio stream</span>
+
+    <div class="ribbon pop rise"><span class="sticker" style="font-size:24px;background:#fff">☁️ Two services on Render</span><span class="sticker" style="font-size:24px;background:var(--pink)">🔐 RLS is the final authority</span><span class="sticker" style="font-size:24px;background:var(--yellow)">📦 npm workspaces monorepo</span></div>
+  </section>
+<section class="slide" data-bg="#fff0c2" data-title="Tech stack"
+    data-notes="Quick tour of the tech stack. Frontend is Next.js 16 with React 19, TypeScript and Tailwind 4. The backend is a second Next.js app with Zod validation. Supabase gives Auth, Postgres, RLS and Realtime. LiveKit handles video. Tooling includes ESLint, the TypeScript compiler, Node's built-in test runner and PGlite for in-memory Postgres tests. Hosting is Render, and there's an experimental semantic matcher using OpenAI embeddings that is disabled by default.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Tech <em>Stack</em></h2></header>
+    <div class="stackgrid">
+      <div class="spanel pop tilt-l2" style="--bg:#bfe8ff"><h3>🖥️ Frontend</h3><div class="chips"><span>Next.js 16</span><span>React 19</span><span>TypeScript</span><span>Tailwind CSS 4</span><span>Motion</span><span>Lucide</span></div></div>
+      <div class="spanel pop tilt-r" style="--bg:#c4f5d9"><h3>⚙️ Backend API</h3><div class="chips"><span>Next.js routes</span><span>Zod 4</span><span>Services</span><span>Supabase SSR</span></div></div>
+      <div class="spanel pop tilt-l2" style="--bg:#dccfff"><h3>🗄️ Data</h3><div class="chips"><span>Supabase Auth</span><span>PostgreSQL</span><span>Row Level Security</span><span>Realtime</span></div></div>
+      <div class="spanel pop tilt-r" style="--bg:#ffd8b8"><h3>🎥 Video</h3><div class="chips"><span>LiveKit</span><span>Short-lived tokens</span><span>React components</span></div></div>
+      <div class="spanel pop tilt-l2" style="--bg:#fff09a"><h3>🧪 Quality</h3><div class="chips"><span>ESLint 9</span><span>tsc</span><span>node:test</span><span>PGlite</span></div></div>
+      <div class="spanel pop tilt-r" style="--bg:#ffc9e3"><h3>🚀 Ship &amp; Explore</h3><div class="chips"><span>Render Blueprint</span><span>Node 22</span><span>npm workspaces</span></div><p>Experimental: OpenAI embeddings for semantic matching (off by default)</p></div>
+    </div>
+  </section>
+<section class="slide" data-bg="#ffe6e0" data-title="Database"
+    data-notes="The Postgres schema, built over sixteen migrations, groups into three ideas: who you are, how you connect, and how we keep things fair and safe. Important rules are enforced in the database itself through RPC functions: recording a swipe, sending a message, acting on a session, and publishing a profile. That is what makes matching and credit holds atomic.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">The <em>Database</em></h2></header>
+
+    <div class="zone pop rise tilt-l2" style="left:60px;background:#cfeeff"><h3>Who you are</h3><div class="sub">profiles &amp; skills</div>
+      <div class="tbl">account_profiles <small>🔒 private</small></div>
+      <div class="tbl">profiles <small>🌍 public</small></div>
+      <div class="tbl">skills <small>catalog</small></div>
+      <div class="tbl">user_skills <small>teach / learn</small></div></div>
+    <div class="zone pop rise tilt-r" style="left:455px;background:#ffd3ea"><h3>How you connect</h3><div class="sub">swipe → match → chat</div>
+      <div class="tbl">swipes <small>1st choice final</small></div>
+      <div class="tbl">matches <small>1 per pair</small></div>
+      <div class="tbl">messages <small>realtime</small></div>
+      <div class="sticker" style="font-size:22px;background:#fff;margin-top:14px;rotate:-2deg">🪄 record_swipe() creates the match</div></div>
+    <div class="zone pop rise tilt-l2" style="left:850px;background:#cbf5dc"><h3>Fair &amp; safe</h3><div class="sub">sessions, credits, safety</div>
+      <div class="tbl">skill_sessions <small>propose→settle</small></div>
+      <div class="tbl">time credits <small>private ledger</small></div>
+      <div class="tbl">user_blocks</div>
+      <div class="tbl">user_reports</div></div>
+
+    <div class="rpc-strip pop rise" style="flex-wrap:wrap;gap:10px">
+      <span class="lbl">🧠 Logic lives in the DB as RPCs:</span>
+      <span class="sticker" style="background:var(--yellow)">record_swipe()</span>
+      <span class="sticker" style="background:var(--pink)">send_match_message()</span>
+      <span class="sticker" style="background:var(--green)">act_on_skill_session()</span>
+      <span class="sticker" style="background:var(--blue)">publish_my_public_profile()</span>
+      <span class="sticker" style="background:#fff">16 migrations</span>
+    </div>
+  </section>
+  <section class="slide" data-bg="#e9e4ff" data-title="Auth &amp; security"
+    data-notes="Every request has to pass four gates. One: an Origin check so only our own site can change data. Two: the server confirms who the user is on every endpoint, because a protected page layout alone does not protect an API route. Three: Zod validates all input at the server boundary. Four: Row Level Security, so Postgres has the final say. Authentication itself is Supabase Auth with email, Google and optional authenticator-app MFA. Passwords need 15 or more characters and are checked against known breached passwords. Sessions use HttpOnly SameSite cookies, and the app never uses a service-role key. Safal and Niranjan own security.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Auth &amp; <em>Security</em></h2></header>
+    <div class="card gate2 pop rise" style="left:50px;background:#c9ecff"><span class="sticker" style="background:#fff;font-size:20px">GATE 1</span><div class="ge">🌐</div><h3>Origin check</h3><p>Mutating requests must come from our own site.</p></div>
+    <div class="card gate2 pop rise" style="left:360px;background:#ffe39a"><span class="sticker" style="background:#fff;font-size:20px">GATE 2</span><div class="ge">🪪</div><h3>Who are you?</h3><p>Server confirms the user on every endpoint.</p></div>
+    <div class="card gate2 pop rise" style="left:670px;background:#c4f5d9"><span class="sticker" style="background:#fff;font-size:20px">GATE 3</span><div class="ge">🧾</div><h3>Validate</h3><p>Zod checks every input at the server boundary.</p></div>
+    <div class="card gate2 pop rise" style="left:980px;background:#e0d2ff"><span class="sticker" style="background:#fff;font-size:20px">GATE 4</span><div class="ge">🛡️</div><h3>Database rules</h3><p>Row Level Security: Postgres has the final say.</p></div>
+    <div class="gate-arrow pop" style="left:302px">➜</div>
+    <div class="gate-arrow pop" style="left:612px">➜</div>
+    <div class="gate-arrow pop" style="left:922px">➜</div>
+    <div class="card mini pop" style="left:60px;top:400px"><span class="emoji-bubble" style="--yb:var(--blue)">🔑</span><div><h3>Supabase Auth</h3><p>Email, Google and optional authenticator-app MFA. We never roll our own passwords.</p></div></div>
+    <div class="card mini pop" style="left:460px;top:400px"><span class="emoji-bubble" style="--yb:var(--pink)">🔤</span><div><h3>Strong passwords</h3><p>15+ characters, breached-password check, generic login errors.</p></div></div>
+    <div class="card mini pop" style="left:860px;top:400px"><span class="emoji-bubble" style="--yb:var(--orange)">🍪</span><div><h3>Safe sessions</h3><p>HttpOnly, SameSite cookies; Secure on HTTPS. No service-role key in the app.</p></div></div>
+    <div class="abs pop" style="left:60px;top:585px"><span class="sticker" style="background:#fff;font-size:24px">🛡️ Security owners: Safal Pokharel &amp; Niranjan Paudel</span></div>
+  </section>
+
+<section class="slide" data-bg="#e1ffe9" data-title="Quality"
+    data-notes="Every change moves through the same quality gates: lint, type-check, tests, production build, then deploy to Render. The tests include isolated in-memory Postgres runs with PGlite so the Row Level Security policies are actually exercised. The repo also has a PR template that asks how each change was verified, plus about fifteen docs covering architecture, auth, discovery, credits, and deployment.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Built Not <em>To Break</em></h2></header>
+
+    <div class="belt pop"></div>
+    <div class="crate">📦</div>
+
+    <div class="gate pop rise" style="left:70px;--bg:#fff09a"><div class="arch-top"><div>🧹</div><b>Lint</b><small>ESLint</small></div></div>
+    <div class="stamp" style="left:159px;--k:0">PASS</div>
+    <div class="gate pop rise" style="left:295px;--bg:#bfe8ff"><div class="arch-top"><div>🔷</div><b>Types</b><small>tsc typecheck</small></div></div>
+    <div class="stamp" style="left:384px;--k:1">PASS</div>
+    <div class="gate pop rise" style="left:520px;--bg:#ffc9e3"><div class="arch-top"><div>🧪</div><b>Tests</b><small>auth · discovery · credits · RLS</small></div></div>
+    <div class="stamp" style="left:609px;--k:2">PASS</div>
+    <div class="gate pop rise" style="left:745px;--bg:#c4f5d9"><div class="arch-top"><div>🏗️</div><b>Build</b><small>frontend + backend</small></div></div>
+    <div class="stamp" style="left:834px;--k:3">PASS</div>
+    <div class="gate pop rise" style="left:970px;--bg:#ffd8b8"><div class="arch-top"><div>🚀</div><b>Deploy</b><small>Render</small></div></div>
+    <div class="stamp" style="left:1059px;--k:4">LIVE!</div>
+
+    <div class="qstats">
+      <div class="card pop tilt-l2"><b style="color:var(--pink)">50+</b><span>automated test cases across 8 test files</span></div>
+      <div class="card pop tilt-r"><b style="color:var(--blue)">PGlite</b><span>in-memory Postgres to test RLS in isolation</span></div>
+      <div class="card pop tilt-l2"><b style="color:var(--green)">15</b><span>docs: architecture, auth, credits, deploy…</span></div>
+      <div class="card pop tilt-r"><b style="color:var(--orange)">PR</b><span>template: lint, typecheck, build and a permission-denied check</span></div>
+    </div>
+  </section>
+  <section class="slide" data-bg="#e2f8ff" data-title="Deploy &amp; teamwork"
+    data-notes="Deployment is a Render Blueprint: a single render.yaml file describing the frontend and API services. Secrets are never in the repo; they are environment variables configured in Render. Both services run on Node 22 and the frontend has a health check. Our commit history shows we added retries to cope with free-tier hosting behaviour. For teamwork, everything lives on GitHub: feature branches, pull requests with a teammate review, and a PR template that asks how the change was verified. For example, the AI matching work came in as pull request number one from the feat/ai-backend-saugat branch.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Deploy &amp; <em>Teamwork</em></h2></header>
+    <div class="col pop from-l" style="left:60px;--bg:#cfeeff"><h3>🚀 Deployment</h3>
+      <div class="item"><span class="ic">☁️</span><div><b>Render Blueprint.</b> One render.yaml describes both web services.</div></div>
+      <div class="item"><span class="ic">🔑</span><div><b>Secrets stay out of git.</b> Keys are set as environment variables in Render only.</div></div>
+      <div class="item"><span class="ic">🩺</span><div><b>Health check.</b> The frontend must answer on /login before it takes traffic.</div></div>
+      <div class="item"><span class="ic">🔁</span><div><b>Built for hosting quirks.</b> Retries for service start-up and Render hibernation limits.</div></div>
+    </div>
+    <div class="col pop from-r" style="left:660px;--bg:#ffd3ea"><h3>🐙 Code on GitHub</h3>
+      <div class="item"><span class="ic">🌿</span><div><b>Feature branches.</b> Each change lives on its own branch, like feat/ai-backend-saugat.</div></div>
+      <div class="item"><span class="ic">👀</span><div><b>Pull requests + review.</b> A teammate reviews before anything merges to main.</div></div>
+      <div class="item"><span class="ic">📝</span><div><b>PR template.</b> Asks how it was verified: lint, types, build, access checks.</div></div>
+      <div class="item"><span class="ic">🚫</span><div><b>No direct pushes to main.</b> The team plan makes pull requests the only way in.</div></div>
+    </div>
+  </section>
+
+  <section class="slide" data-bg="#fff7d6" data-title="Code tour"
+    data-notes="A short code overview. Every API request follows the same path: a route handler receives it, a Zod validator checks the input, a service applies the business rules, a model runs the queries, and Postgres enforces the final rules through RLS and RPC functions. The repo is organised as frontend, backend, shared types, tests and docs. The frontend uses Next.js route groups for the signed-in app and the auth screens, with feature folders under components. The backend has one folder per endpoint, plus libraries for auth, discovery, Supabase clients and validators, and the Supabase migrations.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Code <em>Tour</em></h2></header>
+    <div class="card stage-c pop rise" style="left:45px;background:#c9ecff"><div class="ge">🛣️</div><h3>Route</h3><p>api/…/route.ts handles the HTTP request</p></div>
+    <div class="card stage-c pop rise" style="left:291px;background:#ffe39a"><div class="ge">🧾</div><h3>Validator</h3><p>lib/validators: Zod schemas</p></div>
+    <div class="card stage-c pop rise" style="left:537px;background:#c4f5d9"><div class="ge">🧠</div><h3>Service</h3><p>services/: business rules</p></div>
+    <div class="card stage-c pop rise" style="left:783px;background:#ffd3ea"><div class="ge">📚</div><h3>Model</h3><p>models/: queries on one table</p></div>
+    <div class="card stage-c pop rise" style="left:1029px;background:#e0d2ff"><div class="ge">🗄️</div><h3>Postgres</h3><p>migrations, RLS, RPCs</p></div>
+    <div class="gate-arrow pop" style="left:245px;top:215px;font-size:34px">➜</div>
+    <div class="gate-arrow pop" style="left:491px;top:215px;font-size:34px">➜</div>
+    <div class="gate-arrow pop" style="left:737px;top:215px;font-size:34px">➜</div>
+    <div class="gate-arrow pop" style="left:983px;top:215px;font-size:34px">➜</div>
+    <div class="folder pop rise" style="left:60px;background:#bfe8ff"><h3>📁 frontend/</h3><p><code>app/</code> pages in (app) and (auth) route groups</p><p><code>components/</code> auth, discover, explore, matches, messages, sessions, credits…</p><p><code>proxy.ts</code> session refresh</p></div>
+    <div class="folder pop rise" style="left:460px;background:#c4f5d9"><h3>📁 backend/</h3><p><code>src/app/api/</code> one folder per endpoint</p><p><code>lib/</code> auth, discovery, supabase, validators</p><p><code>supabase/</code> migrations, seed, SQL tests</p></div>
+    <div class="folder pop rise" style="left:860px;background:#fff09a"><h3>📁 shared · tests · docs</h3><p><code>shared/</code> types used by both apps</p><p><code>tests/</code> node:test + PGlite</p><p><code>docs/</code> 15 guides for the team</p></div>
+  </section>
+
+  <section class="slide" data-bg="#e8f0ff" data-title="Docs &amp; management"
+    data-notes="Documentation: we keep fifteen technical guides in the docs folder covering architecture, setup, the database and API, authentication, discovery, credits, video calls, deployment and testing, plus READMEs in each app. For product documentation there is a setup guide, a frontend demo walkthrough and a test checklist. Project management follows the team plan document: five ownership areas each with a review partner, GitHub issues with a clear input, behaviour and completion check, a shared definition of done, and two short integration sessions per week. Saugat, our project manager, can add how the team ran its meetings and tracked progress.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Docs &amp; <em>Management</em></h2></header>
+    <div class="col pop from-l" style="left:60px;--bg:#cfeeff"><h3>📚 Documentation</h3><p class="dp"><b>Technical:</b> 15 guides in <b>docs/</b>, plus a README in each app and in the database folder.</p><div class="chiprow"><span class="chip" style="--bg:var(--blue);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Architecture</span><span class="chip" style="--bg:var(--green);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Setup</span><span class="chip" style="--bg:var(--yellow);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Database &amp; API</span><span class="chip" style="--bg:var(--pink);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Build order</span><span class="chip" style="--bg:var(--purple);color:#fff;font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Team plan</span><span class="chip" style="--bg:var(--orange);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Test checklist</span><span class="chip" style="--bg:var(--blue);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Auth review</span><span class="chip" style="--bg:var(--green);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Discovery API</span><span class="chip" style="--bg:var(--yellow);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Frontend demo</span><span class="chip" style="--bg:var(--pink);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Render deploy</span><span class="chip" style="--bg:var(--purple);color:#fff;font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Semantic matching</span><span class="chip" style="--bg:var(--orange);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Time credits</span><span class="chip" style="--bg:var(--blue);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Validation</span><span class="chip" style="--bg:var(--green);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">Video calls</span><span class="chip" style="--bg:var(--yellow);font-size:17px;padding:1px 11px;border-width:3px;box-shadow:3px 3px 0 var(--ink)">File structure</span></div><p class="dp"><b>Product:</b> a setup guide, a frontend demo walkthrough and a test checklist for any new teammate.</p></div>
+    <div class="col pop from-r" style="left:660px;--bg:#ffe39a"><h3>📋 Team plan</h3>
+      <div class="item"><span class="ic">👥</span><div><b>Five ownership areas.</b> Each with a review partner.</div></div>
+      <div class="item"><span class="ic">🎫</span><div><b>GitHub issues.</b> Clear input, behaviour and completion check.</div></div>
+      <div class="item"><span class="ic">✅</span><div><b>Definition of done.</b> Real behaviour, loading/error states, validated input, tested access rules, a reviewer.</div></div>
+      <div class="item"><span class="ic">📅</span><div><b>Integration sessions.</b> Two short ones per week.</div></div>
+    </div>
+  </section>
+
+  <section class="slide" data-bg="#e4ffef" data-title="Semester journey"
+    data-notes="This timeline comes straight from our commit history, from the first starter commit on September 21 to notifications on December 7. Walk through the phases: a starter and demo UI, secure auth and deployment, the pastel restyle and AI matching in early November, core flows, then live messaging, video calls and credits. Project manager Saugat: add here how you ran sprints or weekly cycles (for example sprint length, stand-ups, and your Scrum or Agile approach) and one or two management decisions, such as keeping semantic matching off until it is evaluated, and splitting frontend and backend early.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Semester <em>Journey</em></h2></header>
+    <div class="card tm pop rise" style="left:60px;top:150px"><span class="sticker" style="background:var(--yellow);font-size:20px;">Sep 21</span><h3>🌱 Starter project</h3><p>First commit: the SkillSwap starter.</p></div>
+    <div class="card tm pop rise" style="left:355px;top:150px"><span class="sticker" style="background:var(--blue);font-size:20px;">Oct 6</span><h3>🧩 Demo UI + backend</h3><p>Demo frontend and a separate backend app.</p></div>
+    <div class="card tm pop rise" style="left:650px;top:150px"><span class="sticker" style="background:var(--green);font-size:20px;">Oct 28</span><h3>🔐 Auth + Render</h3><p>Secure authentication and first deploy setup.</p></div>
+    <div class="card tm pop rise" style="left:945px;top:150px"><span class="sticker" style="background:var(--pink);font-size:20px;">Nov 2</span><h3>🎨 Restyle + AI match</h3><p>Pastel restyle; reciprocal discovery and AI matching.</p></div>
+    <div class="card tm pop rise" style="left:60px;top:350px"><span class="sticker" style="background:var(--purple);font-size:20px;color:#fff;">Nov 6</span><h3>💞 Core flows</h3><p>Matching, messaging, sessions and safety.</p></div>
+    <div class="card tm pop rise" style="left:355px;top:350px"><span class="sticker" style="background:var(--orange);font-size:20px;">Nov 23</span><h3>🖼️ Search + photos</h3><p>Member search and profile pictures.</p></div>
+    <div class="card tm pop rise" style="left:650px;top:350px"><span class="sticker" style="background:var(--blue);font-size:20px;">Nov 27–29</span><h3>🎥 Live + video</h3><p>Live messaging, video calls and screen sharing.</p></div>
+    <div class="card tm pop rise" style="left:945px;top:350px"><span class="sticker" style="background:var(--green);font-size:20px;">Dec 1–7</span><h3>⏱️ Credits + polish</h3><p>Redesign, credits, notifications.</p></div>
+    <div class="banner pop rise" style="top:565px;height:76px;font-size:34px;padding-left:28px">🧭 Ways of working: issue → branch → pull request → review → merge</div>
+  </section>
+
+  <section class="slide" data-bg="#ffe9e4" data-title="Issues we hit"
+    data-notes="These are real problems visible in our commit history. Render&#x27;s free tier hibernates and caused rate-limit and non-JSON errors, so we added retries. Large profile photos were compressed in the browser before upload. When one avatar lookup failed, matches vanished, so we made matches stay visible. Adding live messaging briefly changed the API response shape, which we restored. And we added logging so a failing matches query shows which stage broke. The takeaway: real services misbehave, so retry, degrade gracefully and log where something broke.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Issues <em>We Hit</em></h2></header>
+    <div class="card issue pop rise" style="left:60px;top:150px"><span class="emoji-bubble" style="--yb:var(--blue)">💤</span><div><h3>Free hosting naps</h3><p><b class="bad">Problem:</b> Render hibernation caused rate-limit and non-JSON errors.</p><p><b class="good">Fix:</b> Retry transient start-up and rate-limit failures.</p></div></div>
+    <div class="card issue pop rise" style="left:660px;top:150px"><span class="emoji-bubble" style="--yb:var(--pink)">🖼️</span><div><h3>Giant profile photos</h3><p><b class="bad">Problem:</b> Big uploads were slow and heavy.</p><p><b class="good">Fix:</b> Compress photos in the browser before upload.</p></div></div>
+    <div class="card issue pop rise" style="left:60px;top:320px"><span class="emoji-bubble" style="--yb:var(--purple)">👻</span><div><h3>Vanishing matches</h3><p><b class="bad">Problem:</b> If one avatar lookup failed, matches disappeared.</p><p><b class="good">Fix:</b> Matches stay visible; partner profiles are fetched securely.</p></div></div>
+    <div class="card issue pop rise" style="left:660px;top:320px"><span class="emoji-bubble" style="--yb:var(--orange)">📦</span><div><h3>Broken API shape</h3><p><b class="bad">Problem:</b> Adding live messages changed the response format.</p><p><b class="good">Fix:</b> Preserve the message response shape.</p></div></div>
+    <div class="card issue pop rise" style="left:60px;top:490px"><span class="emoji-bubble" style="--yb:var(--green)">🔎</span><div><h3>Hard-to-find bugs</h3><p><b class="bad">Problem:</b> A failing matches query gave no clue where.</p><p><b class="good">Fix:</b> Log which stage of the query failed.</p></div></div>
+    <div class="card issue pop rise" style="left:660px;top:490px;background:var(--yellow)"><span class="mem-emoji">🎓</span><div><h3>Takeaway</h3><p style="font-weight:700">Real services misbehave: retry, degrade gracefully, and log where it broke.</p></div></div>
+  </section>
+
+<section class="slide" data-bg="#f0e4ff" data-title="Challenges &amp; next"
+    data-notes="Be candid. On the left: lessons anyone can reuse, letting the database enforce the rules, testing those rules, expecting flaky services, and owning an area while reviewing each other's work. On the right: known limits documented in the repo. The semantic matcher is built but off until it is evaluated with a real provider. Call invitations are not persisted yet. And credit settlement relies on both members' attestations, with no staff review tool for disputed holds yet.">
+    <header class="head"><span class="num pop"></span><h2 class="title pop from-l">Lessons <em>&amp;</em> What's Next</h2></header>
+
+    <div class="col pop from-l" style="left:60px;--bg:#c4f5d9"><h3>💡 Lessons for all</h3>
+      <div class="item"><span class="ic">🏛️</span><div><b>Let the database be the judge.</b> Rules in RPCs and RLS beat client-side checks.</div></div>
+      <div class="item"><span class="ic">🧪</span><div><b>Test the rules, not just screens.</b> RLS is exercised on an in-memory Postgres.</div></div>
+      <div class="item"><span class="ic">🔁</span><div><b>Expect flaky services.</b> Retries and graceful fallbacks keep the app usable.</div></div>
+      <div class="item"><span class="ic">🤝</span><div><b>Own an area, review each other.</b> Clear owners plus pull-request review catch problems early.</div></div>
+    </div>
+    <div class="col pop from-r" style="left:660px;--bg:#ffe39a"><h3>🔭 Known limits &amp; next</h3>
+      <div class="item"><span class="ic">🧠</span><div><b>Semantic matching</b> is built but OFF until evaluated with a real provider.</div></div>
+      <div class="item"><span class="ic">📞</span><div><b>Call states.</b> Ringing / declined / ended aren't persisted yet.</div></div>
+      <div class="item"><span class="ic">⚖️</span><div><b>Disputed credits</b> rely on member attestations. No staff review tool yet.</div></div>
+      <div class="item"><span class="ic">🎥</span><div><b>Live video</b> needs LiveKit credentials configured per deployment.</div></div>
+    </div>
+  </section>
+  <section class="slide" data-hook="confetti" data-bg="#fff1c9" data-title="Thank you"
+    data-notes="Thank the audience, introduce the team once more, and leave the QR code on screen so people can open the GitHub repo. Open the floor for questions. Likely questions: how credits prevent abuse, why two backends, how RLS is tested, and what&#x27;s next for semantic matching.">
+    <div class="thanks" data-thanks="Thank You!" style="right:auto;width:820px;font-size:128px;text-align:left;left:60px;top:40px"></div>
+    <div class="abs pop rise" style="left:70px;top:206px"><span class="sticker tilt-l" style="font-size:56px;background:var(--pink);color:#fff;-webkit-text-stroke:2px var(--ink);padding:4px 30px">Questions?</span></div>
+    <div class="abs pop rise" style="left:60px;top:330px;width:800px;display:flex;flex-wrap:wrap;gap:12px"><span class="chip" style="--bg:var(--pink);font-size:21px">Prashant Sah</span><span class="chip" style="--bg:var(--blue);font-size:21px">Safal Pokharel</span><span class="chip" style="--bg:var(--green);font-size:21px">Krenjila Sharma</span><span class="chip" style="--bg:var(--purple);color:#fff;font-size:21px">Niranjan Paudel</span><span class="chip" style="--bg:var(--orange);font-size:21px">Saugat Timalsina</span></div>
+    <div class="abs pop from-l who" style="left:60px;top:470px;--w:170px" data-char="pip" data-color="var(--pink)" data-mood="happy" data-wave="1"></div>
+    <div class="abs pop from-r who" style="left:660px;top:470px;--w:170px" data-char="bo" data-color="var(--blue)" data-mood="wow" data-wave="1"></div>
+    <div class="card qr-card pop from-r" style="left:900px;top:60px;width:330px"><h3>Scan &amp; explore</h3><div class="qr-wrap"><svg class="qr" viewBox="0 0 37 37" shape-rendering="crispEdges" role="img" aria-label="QR code linking to the SkillSwap GitHub repository" class="segno"><path fill="#fff" d="M0 0h37v37h-37z"/><path class="qrline" stroke="#1d1730" d="M2 2.5h7m3 0h2m1 0h2m2 0h2m3 0h1m3 0h7m-33 1h1m5 0h1m1 0h2m1 0h1m4 0h1m1 0h1m3 0h1m3 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h2m2 0h2m1 0h2m3 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m4 0h6m1 0h1m2 0h4m1 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m2 0h1m5 0h1m2 0h1m2 0h1m2 0h1m1 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h1m1 0h1m1 0h1m2 0h2m2 0h1m4 0h1m-25 1h1m5 0h1m1 0h2m1 0h3m3 0h1m2 0h1m4 0h2m2 0h3m-32 1h2m5 0h1m1 0h2m2 0h1m1 0h1m1 0h1m1 0h1m2 0h2m4 0h4m-29 1h6m2 0h1m1 0h5m6 0h3m1 0h1m1 0h1m-31 1h1m1 0h3m3 0h2m2 0h2m1 0h1m1 0h2m3 0h1m1 0h1m2 0h4m1 0h1m-33 1h1m3 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m6 0h2m4 0h1m-33 1h4m3 0h1m1 0h1m1 0h1m6 0h6m2 0h2m2 0h3m-32 1h2m2 0h3m3 0h1m2 0h5m1 0h1m1 0h1m2 0h2m2 0h3m-32 1h1m3 0h2m3 0h1m2 0h1m3 0h1m5 0h1m1 0h2m4 0h1m1 0h1m-29 1h3m2 0h2m1 0h1m2 0h3m2 0h1m1 0h1m1 0h2m1 0h2m3 0h1m-32 1h3m3 0h1m2 0h1m2 0h1m1 0h2m1 0h3m2 0h1m2 0h1m2 0h4m-32 1h1m1 0h5m6 0h6m1 0h1m1 0h2m2 0h1m1 0h4m-33 1h1m2 0h2m2 0h1m2 0h4m2 0h1m2 0h2m7 0h3m-30 1h1m1 0h1m1 0h2m2 0h1m1 0h2m2 0h1m2 0h2m2 0h1m1 0h2m1 0h3m-30 1h2m6 0h1m3 0h1m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m1 0h3m-30 1h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m4 0h1m6 0h1m2 0h2m1 0h1m-32 1h1m6 0h1m5 0h4m1 0h1m1 0h1m1 0h2m1 0h2m1 0h3m-31 1h2m1 0h1m2 0h2m1 0h1m2 0h1m6 0h2m2 0h6m3 0h1m-25 1h2m3 0h1m1 0h5m3 0h2m3 0h1m1 0h3m-33 1h7m3 0h1m4 0h1m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m-31 1h1m5 0h1m3 0h1m1 0h4m1 0h2m4 0h2m3 0h3m-31 1h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h6m-30 1h1m1 0h3m1 0h1m3 0h1m1 0h1m5 0h8m1 0h2m1 0h3m-33 1h1m1 0h3m1 0h1m2 0h1m3 0h1m1 0h1m1 0h4m2 0h1m1 0h1m1 0h2m2 0h2m-33 1h1m5 0h1m4 0h1m1 0h1m5 0h1m2 0h2m3 0h4m-31 1h7m1 0h1m1 0h2m1 0h3m1 0h1m4 0h6m3 0h1"/></svg></div><p style="font-size:16px">github.com/prashantsah2061/<br>skillswap-starter</p></div>
+  </section>
+
+</main>
+
+<nav id="hud" aria-label="Slide controls">
+  <button id="prev" aria-label="Previous slide">◀</button>
+  <span id="count">1 / 22</span>
+  <button id="next" aria-label="Next slide">▶</button>
+  <span class="keys">← → move · N notes · O overview · F fullscreen</span>
+</nav>
+<aside id="notes" aria-live="polite"></aside>
+<div id="overview"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
