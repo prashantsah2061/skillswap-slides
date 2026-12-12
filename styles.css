@@ -321,6 +321,8 @@ button{font-family:inherit;cursor:pointer}
 .qr-mini{position:absolute;left:60px;top:545px;width:400px;display:flex;gap:16px;align-items:center;padding:10px 14px}
 .qr-mini .qr-wrap{width:108px;flex:none;border-width:4px}
 .qr-mini p{font-size:22px;font-weight:700;line-height:1.15}
+.qr-mini .qr-link{display:inline-block;margin-top:10px;color:var(--ink);font-size:20px;text-underline-offset:4px}
+.slide:not(.active) .qr-link{visibility:hidden}
 
 .mem{position:absolute;width:380px;height:134px;display:flex;gap:14px;align-items:center;padding:8px 16px;box-shadow:6px 6px 0 var(--ink)}
 .mem .who{--w:76px;flex:none}

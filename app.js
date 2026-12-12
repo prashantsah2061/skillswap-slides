@@ -282,6 +282,7 @@
   /* keyboard / buttons / touch */
   addEventListener('keydown', e => {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Enter' && e.target.closest('a[href]')) return;
     const ovOpen = $('#overview').classList.contains('show');
     if (e.key === 'Escape') { $('#overview').classList.remove('show'); return; }
     if (ovOpen) return;
