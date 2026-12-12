@@ -114,11 +114,11 @@
     const rider = $('#rider');
     rider.style.offsetPath = `path("${d}")`;
     const steps = [
-      ['🔐', 'Sign up', 'Email or Google, optional MFA', 'var(--yellow)'],
+      ['🔐', 'Sign up', 'Use email or Google', 'var(--yellow)'],
       ['🎯', 'Pick skills', 'What I teach &amp; what I want to learn', 'var(--pink)'],
-      ['🔍', 'Discover', 'Reciprocal partners, ranked', 'var(--blue)'],
-      ['💞', 'Match &amp; chat', 'Mutual likes unlock messages', 'var(--green)'],
-      ['📅', 'Schedule', 'Propose a time, then video call', 'var(--purple)'],
+      ['🔍', 'Discover', 'Find people who fit you best', 'var(--blue)'],
+      ['💞', 'Match &amp; chat', 'Both say yes, then chat', 'var(--green)'],
+      ['📅', 'Schedule', 'Pick a time, then video call', 'var(--purple)'],
       ['⏱️', 'Learn &amp; earn', 'Teaching earns time credits', 'var(--orange)'],
     ];
     const host = $('#journey-nodes');
@@ -193,10 +193,10 @@
   const sim = $('#sim'), cap = $('#cap'), stepEls = $$('#steps div');
   const captions = [
     ['📝', 'Bo proposes a 1-hour credit lesson'],
-    ['🤝', 'Pip accepts → the credit is held (reserved)'],
+    ['🤝', 'Pip accepts → the credit is saved for Pip'],
     ['🎥', 'The lesson happens'],
-    ['✅', 'Both members confirm it happened'],
-    ['🎉', 'The held credit settles to Pip'],
+    ['✅', 'Both say the lesson happened'],
+    ['🎉', 'Pip gets the credit'],
   ];
   let simTimer = null, simSt = 0;
   function setSim(st) {
