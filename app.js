@@ -252,7 +252,6 @@
     stage.style.setProperty('background-color', slides[n].dataset.bg || '#fff4d6');
     $('#progress i').style.width = ((n + 1) / total * 100) + '%';
     $('#count').textContent = `${n + 1} / ${total}`;
-    $('#notes').innerHTML = `<b>NOTES</b>${slides[n].dataset.notes || ''}`;
     if (!opts.noHash) history.replaceState(null, '', '#' + (n + 1));
     if (hooks[n] && hooks[n].enter) hooks[n].enter();
     $$('#overview button').forEach((b, i) => b.classList.toggle('cur', i === n));
@@ -291,7 +290,6 @@
       case 'ArrowLeft': case 'PageUp': case 'Backspace': e.preventDefault(); prev(); break;
       case 'Home': go(0); break;
       case 'End': go(total - 1); break;
-      case 'n': case 'N': $('#notes').classList.toggle('show'); break;
       case 'o': case 'O': case 'g': case 'G': toggleOverview(); break;
       case 'f': case 'F':
         if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.();
