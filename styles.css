@@ -321,11 +321,25 @@ button{font-family:inherit;cursor:pointer}
 .qr-mini .qr-link{display:inline-block;margin-top:10px;color:var(--ink);font-size:20px;text-underline-offset:4px}
 .slide:not(.active) .qr-link{visibility:hidden}
 
-.mem{position:absolute;width:380px;height:134px;display:flex;gap:14px;align-items:center;padding:8px 16px;box-shadow:6px 6px 0 var(--ink)}
-.mem .who{--w:76px;flex:none}
-.mem h3{font-size:30px;margin-bottom:2px;white-space:nowrap}
-.mem p{font-size:18px;line-height:1.15;font-weight:600}
+.team-layout{
+  position:absolute;inset:138px 60px auto;
+  display:grid;grid-template-columns:510px minmax(0,1fr);gap:32px;align-items:start;
+}
+.team-roster,.team-media{display:grid;align-content:start}
+.team-roster{gap:11px}
+.team-media{gap:16px}
+.mem{height:83px;display:flex;gap:14px;align-items:center;padding:4px 14px;box-shadow:6px 6px 0 var(--ink)}
+.mem .who{--w:57px;flex:none}
+.mem h3{font-size:31px;margin-bottom:2px}
+.mem p{font-size:19px;line-height:1.15;font-weight:600}
 .mem-emoji{font-size:62px;line-height:1;flex:none}
+.team-capstone{justify-self:start;margin-top:4px;font-size:22px}
+.team-photo{height:392px;background:var(--cream);padding:8px}
+.team-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 54%;border-radius:14px}
+.team-repo{position:static;width:auto;justify-content:space-between;padding:8px 14px 8px 20px}
+.team-repo h3{font-size:32px;margin-bottom:3px}
+.team-repo p{font-size:19px}
+.team-repo .qr-wrap{width:104px;margin:0}
 
 .evo{position:absolute;width:520px;padding:10px 20px;height:122px}
 .evo h3{font-size:30px;margin:4px 0 0;white-space:nowrap}
